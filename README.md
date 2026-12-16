@@ -1,75 +1,50 @@
-# Nuxt Minimal Starter
+# Penny Pilot
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+The client web application for the expense tracker app I am building.
 
-## Setup
+## Tech/Tools I Used
 
-Make sure to install dependencies:
+Here are a list of the packages/tools/resources I am (or will be) using in this project
+
+| Name        | Used for                    |
+| ----------- | --------------------------- |
+| Nuxt 4      | The main framework          |
+| Tailwindcss | For styling the UI          |
+| Pinia       | For global state management |
+| VueUse      | For nice-to-have functions  |
+| Nuxt Fonts  | For loading web fonts       |
+
+## How to Run
+
+### Installing dependencies
+
+You'll need to install the project dependencies after cloning and navigating to the project root folder.
+
+> [!NOTE]
+> I am using the `pnpm` so all the commands will assume you are doing the same. Otherwise, just replace `pnpm` with your package manager.
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+### Development Server
 
 Start the development server on `http://localhost:3000`:
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+### Production
 
-Build the application for production:
+Build and type-check the application for production:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
 pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
 Locally preview production build:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
 pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

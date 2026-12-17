@@ -2,7 +2,7 @@
 import type { InputComponent } from "~~/shared/types/components/input";
 
 const props = defineProps<InputComponent>();
-defineEmits<{ (e: "upd ate:modelValue", value: string): void }>();
+defineEmits<{ (e: "update:modelValue", value: string): void }>();
 
 const showPassword = ref(
   props.type === "password" ? props.initialShowPassword : false,
@@ -29,15 +29,18 @@ const styles = {
       <input
         v-if="type === 'number'"
         :id="id"
+        :value="modelValue"
         :placeholder="placeholder"
         :min="min"
         :max="max"
         :step="step"
         :class="[styles[variant], 'px-2 py-1']"
+        @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />
       <input
         v-else
         :type="type === 'password' && showPassword ? 'text' : type"
+        :value="modelValue"
         :placeholder="placeholder"
         :maxlength="maxLength"
         :minlength="minLength"
@@ -49,6 +52,7 @@ const styles = {
             'pl-2 pr-9 py-1': type === 'password',
           },
         ]"
+        @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />
       <button
         v-if="type === 'password'"
@@ -58,6 +62,10 @@ const styles = {
         <IconsEye v-show="!showPassword" class="w-6 h-6" />
         <IconsEyeOff v-show="showPassword" class="w-6 h-6" />
       </button>
+    </div>
+
+    <div class="text-red-400 text-sm">
+      <p v-if="error">* {{ error }}</p>
     </div>
   </div>
 </template>

@@ -8,6 +8,7 @@ interface BaseInputComponent {
   variant: 'primary';
   size?: 'fixed' | 'extended';
   icon?: string;
+  error?: string;
 }
 
 interface NumberInput extends BaseInputComponent {

@@ -1,7 +1,8 @@
-export interface LoginRequest {
+export interface AuthRequest {
   accessToken: string;
   refreshToken: string;
-  expiresAt: Date;
+  expiresAt: string;
+  refreshTokenExpiresAt: string;
   user: {
     id: string;
     email: string;

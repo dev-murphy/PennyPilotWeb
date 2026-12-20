@@ -1,12 +1,11 @@
-import type { LoginRequest } from "~~/shared/types/loginRequest";
-import { bodySchema } from "~~/shared/utils/validator";
+import type { AuthRequest } from "~~/shared/types/api/authRequest";
 
 export default defineEventHandler(async (event) => {
-  const { email, password } = await readValidatedBody(event, bodySchema.parse);
+  const { email, password } = await readValidatedBody(event, loginFormSchema.parse);
   const config = useRuntimeConfig();
   
   try {
-    const resppnse = await $fetch<LoginRequest>("/api/auth/login", {
+    const resppnse = await $fetch<AuthRequest>("/api/auth/login", {
       baseURL: config.apiBaseUrl,
       method: "POST",
       body: {
@@ -25,8 +24,8 @@ export default defineEventHandler(async (event) => {
       secure: {
         accessToken: resppnse.accessToken,
         refreshToken: resppnse.refreshToken,
-        accessTokenExpiresAt: resppnse.expiresAt,
-        refreshTokenExpiresAt: resppnse.expiresAt,
+        accessTokenExpiresAt: new Date(resppnse.expiresAt),
+        refreshTokenExpiresAt: new Date(resppnse.refreshTokenExpiresAt),
       },
     });
   

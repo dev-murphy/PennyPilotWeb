@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useAppStore } from '~/stores';
+
 const { fetch: refreshToken, clear } = useUserSession();
 
 const initialLoginForm: LoginFormData = {
@@ -7,6 +9,7 @@ const initialLoginForm: LoginFormData = {
 };
 
 const router = useRouter();
+const store = useAppStore();
 
 const loginForm = ref<LoginFormData>({ ...initialLoginForm });
 const loginErrors = ref<LoginFormErrors>({});
@@ -45,6 +48,9 @@ async function onSubmit() {
     if (response.statusCode === 200) {
       loginForm.value = initialLoginForm;
       refreshToken();
+
+      // set to existing user
+      store.user.isNewUser = false;
 
       setTimeout(() => {
         router.replace({ path: "/dashboard" });

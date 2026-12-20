@@ -21,7 +21,7 @@ interface NumberInput extends BaseInputComponent {
 
 interface PasswordInput extends BaseInputComponent {
   type: 'password'
-  initialShowPassword: boolean;
+  initialShowPassword?: boolean;
   autocomplete?: string;
   maxLength?: number;
   minLength?: number;

@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.1.0](https://github.com/dev-murphy/PennyPilotWeb/compare/v1.0.0...v1.1.0) (2026-12-22)
+
+### ✨ Features
+
+* add create account modal and API endpoint ([568cff4](https://github.com/dev-murphy/PennyPilotWeb/commit/568cff415d8325a186f0eeb11786b4fc7c94bf5b))
+* add currencies endpoint and load currencies into app store ([99405b9](https://github.com/dev-murphy/PennyPilotWeb/commit/99405b9ac2da6ff7030def3e2be82731b053ba79))
+* add currency dropdown ([1ee0f66](https://github.com/dev-murphy/PennyPilotWeb/commit/1ee0f66efd79c2d3b0069a6e38635faeb999a40b))
+* add figure input with inline calculations ([d10bd9b](https://github.com/dev-murphy/PennyPilotWeb/commit/d10bd9b35c4f1119f40c3e36a3fae55e8ed5611a))
+* add logout button and function, add account list and create ([21d27cf](https://github.com/dev-murphy/PennyPilotWeb/commit/21d27cf619e078c6695b388a33b6332756fb7a55))
+* add register API endpoint and shared AuthRequest type ([4c6f174](https://github.com/dev-murphy/PennyPilotWeb/commit/4c6f174bc80e1edba2045f2c1b614a4b114ef1bc))
+* build register page and add app store ([fe7ba0f](https://github.com/dev-murphy/PennyPilotWeb/commit/fe7ba0f78b1eb267f07cedf886fbadd482776657))
+* create account list component ([1ddb567](https://github.com/dev-murphy/PennyPilotWeb/commit/1ddb567c243972d4f068380c1a8b8cd6efd691c6))
+* create auth middleware and add it to register and login components ([36aeb99](https://github.com/dev-murphy/PennyPilotWeb/commit/36aeb990192ce31597a442057fa465c79b6fbfd4))
+
+### 🐛 Bug Fixes
+
+* update account response type def ([1c5f330](https://github.com/dev-murphy/PennyPilotWeb/commit/1c5f330577be90d46610a7d6279e9f4e91c083c5))
+
+### 🧹 Miscellaneous
+
+* add Geist Mono font and disable pinia store auto-imports ([2f1c1de](https://github.com/dev-murphy/PennyPilotWeb/commit/2f1c1dec858ddf04e34bebb542711133ec929108))
+* add mathjs and nuxt devtools ([3ac3dfa](https://github.com/dev-murphy/PennyPilotWeb/commit/3ac3dfa527b44d35d68cc4ad5c960ace300b75a3))
+* add modal type to store with type defs ([1294afb](https://github.com/dev-murphy/PennyPilotWeb/commit/1294afb72d48ce6a5da908e2536275d0b399c4ba))
+* create auth response type and add it to create and get accounts ([d9a0204](https://github.com/dev-murphy/PennyPilotWeb/commit/d9a0204f1e4470ce4a2496bebebca8c5ce1f5007))
+
+### 🔨 Code Refactors
+
+* update the UI for account list ([a433846](https://github.com/dev-murphy/PennyPilotWeb/commit/a433846c91f85e7dd94894488b670ef2fca45863))
+
 ## 1.0.0 (2026-12-17)
 
 ### ✨ Features

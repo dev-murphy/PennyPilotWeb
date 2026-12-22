@@ -1,7 +1,13 @@
 <script lang="ts" setup>
 import { useAppStore } from "~/stores";
 
+definePageMeta({
+  middleware: ['auth']
+});
+
 const { fetch: refreshToken } = useUserSession();
+const store = useAppStore();
+
 const initialRegisterForm: RegisterFormData = {
   firstName: "",
   lastName: "",
@@ -9,8 +15,6 @@ const initialRegisterForm: RegisterFormData = {
   password: "",
   confirmPassword: "",
 };
-
-const store = useAppStore();
 
 const registerForm = ref<RegisterFormData>({ ...initialRegisterForm });
 const registerFormErrors = ref<RegisterFormErrors>({});

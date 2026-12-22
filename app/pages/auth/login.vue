@@ -1,15 +1,18 @@
 <script lang="ts" setup>
 import { useAppStore } from '~/stores';
 
+definePageMeta({
+  middleware: ['auth']
+});
+
 const { fetch: refreshToken, clear } = useUserSession();
+const router = useRouter();
+const store = useAppStore();
 
 const initialLoginForm: LoginFormData = {
   email: "",
   password: ""
 };
-
-const router = useRouter();
-const store = useAppStore();
 
 const loginForm = ref<LoginFormData>({ ...initialLoginForm });
 const loginErrors = ref<LoginFormErrors>({});

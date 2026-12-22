@@ -51,16 +51,21 @@ async function onSubmit() {
     const fetchError = error as FetchError;
 
     if (fetchError.response?.status === 401) {
-      statusMessage.value = "You need to be authenticated to create an account.";
+      statusMessage.value =
+        "You need to be authenticated to create an account.";
     }
   }
 }
 </script>
 
 <template>
-  <div class="absolute top-0 left-0 w-screen h-screen bg-black/10 z-10">
+  <div
+    class="absolute top-0 left-0 w-screen h-screen bg-black/10 backdrop-blur-sm z-10"
+    @click="store.toggleModal('create-account')"
+  >
     <div
       class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-150 bg-white flex flex-col p-6 gap-y-5 rounded-lg"
+      @click.stop
     >
       <h1
         class="text-center text-3xl font-bold font-[Geist_Mono] tracking-tighter"
@@ -68,7 +73,12 @@ async function onSubmit() {
         Create a new account
       </h1>
 
-      <p v-if="statusMessage" class="bg-red-50 text-red-400 px-5 py-2 font-medium rounded-lg">{{ statusMessage}}</p>
+      <p
+        v-if="statusMessage"
+        class="bg-red-50 text-red-400 px-5 py-2 font-medium rounded-lg"
+      >
+        {{ statusMessage }}
+      </p>
 
       <div class="flex flex-col gap-y-1">
         <label for="accountName" class="font-[Inter] tracking-tight"

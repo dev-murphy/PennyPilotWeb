@@ -28,8 +28,17 @@ export const registerFormSchema = z.object({
   }
 });
 
+export const createAccountFormSchema = z.object({
+  name: z.string().min(3, "Account name must be greater than 3 characters"),
+  initialBalance: z.number().gt(0, "Initial balance must be greater than zero").multipleOf(0.01),
+  currency: z.string().min(3)
+});
+
 export type LoginFormData = z.infer<typeof loginFormSchema>;
 export type LoginFormErrors = Partial<Record<keyof LoginFormData, string>>;
 
 export type RegisterFormData = z.infer<typeof registerFormSchema>;
 export type RegisterFormErrors = Partial<Record<keyof RegisterFormData, string>>;
+
+export type CreateAccountFormData = z.infer<typeof createAccountFormSchema>;
+export type CreateAccountFormErrors = Partial<Record<keyof CreateAccountFormData, string>>;
